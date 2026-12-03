@@ -56,8 +56,8 @@ async function parse_file(file_path: string): Promise<number[]> {
 
 async function main(): Promise<void> {
   const number_array = await parse_file("input.txt");
-  console.log(solution_one(number_array));
-  console.log(solution_two(number_array));
+  console.log("Problem One: ", solution_one(number_array));
+  console.log("Problem Two: ", solution_two(number_array));
 }
 
 main();
