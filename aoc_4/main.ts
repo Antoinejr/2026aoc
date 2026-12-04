@@ -37,9 +37,7 @@ function solution_two(barcode: string): number {
         break;
       }
 
-      if (barcode_copy[repeat_pos] === "?") {
-        barcode_copy[repeat_pos] = pos.fst;
-      }
+      barcode_copy[repeat_pos] = pos.fst;
     }
   }
   result += smallest_length;
@@ -81,9 +79,7 @@ function solution_one(barcodes: string[]): number {
             break;
           }
 
-          if (barcode_copy[repeat_pos] === "?") {
-            barcode_copy[repeat_pos] = pos.fst;
-          }
+          barcode_copy[repeat_pos] = pos.fst;
         }
       }
       result += smallest_length;
