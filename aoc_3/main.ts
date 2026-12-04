@@ -62,16 +62,15 @@ function solution_two(grid: Grid_Layout): number {
   }
   return result;
 }
+
 async function parse_input(file_path: string): Promise<Grid_Layout> {
   const file_handle = await open(file_path, "r");
   const size = await file_handle.stat().then((stats) => stats.size);
   const buf = Buffer.alloc(size);
   try {
     await file_handle.read(buf, 0, null, 0);
+  } finally {
     await file_handle.close();
-  } catch (error) {
-    await file_handle.close();
-    throw error;
   }
   const char_array = Array.from(buf.toString("ascii"));
   let result: Grid_Layout = {};

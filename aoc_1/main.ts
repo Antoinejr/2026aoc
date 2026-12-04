@@ -46,10 +46,8 @@ async function parse_file(file_path: string): Promise<number[]> {
         throw Error(message);
       }
     }
-    file_handle(close);
-  } catch (error) {
-    file_handle(close);
-    throw error;
+  } finally {
+    file_handle.close();
   }
   return result;
 }

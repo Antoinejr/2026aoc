@@ -71,10 +71,8 @@ async function parse_input(file_path: string): Promise<string[]> {
   try {
     const bytes_read = await file_handle.read(buf, 0, file_size_bytes, null);
     if (bytes_read === 0) throw new Error("Failed to read from file");
+  } finally {
     file_handle.close();
-  } catch (error) {
-    file_handle.close();
-    throw error;
   }
   let result = Array.from(buf.toString("ascii").trim());
   return result;
