@@ -1,4 +1,5 @@
 import { open } from "node:fs/promises";
+import { Buffer } from "node:Buffer";
 
 type Pair<T1, T2> = {
   fst: T1;
@@ -36,7 +37,6 @@ function solution_two(barcode: string): number {
         smallest_length++;
         break;
       }
-
       barcode_copy[repeat_pos] = pos.fst;
     }
   }

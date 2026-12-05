@@ -1,4 +1,5 @@
 import { open } from "node:fs/promises";
+import { Buffer } from "node:Buffer";
 
 type Grid_Layout = {
   data: boolean[];

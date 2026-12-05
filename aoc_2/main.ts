@@ -1,4 +1,5 @@
 import { open } from "node:fs/promises";
+import { Buffer } from "node:Buffer";
 
 // ts enums
 const Waypoint = {
